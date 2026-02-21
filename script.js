@@ -7,6 +7,9 @@ button.addEventListener("click", function () {
   output.textContent = "";
   fetch("https://jsonplaceholder.typicode.com/posts/1")
   .then(function(response){
+    if(!response.ok){
+      throw new Error("HTTP error "+response.status);
+    }
     Apistatus.textContent="Status: "+response.status+" "+response.statusText;
     return response.json();
   })
